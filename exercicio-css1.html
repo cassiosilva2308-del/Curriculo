@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Avaliação Dinâmica em Aplicações Educacionais Baseadas em Lógica Adversarial: Oponentes Adaptativos de Xadrez e a Mediação Algorítmica da Aprendizagem">
+    <meta name="author" content="Cássio Expedito Silva Pena">
+    <title>Atividade CSS 1 - Artigo - Cassio Expedito Silva Pena</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        .artigo-header h1 {
+            font-size: clamp(1.25rem, 3.6vw, 1.9rem);
+            line-height: 1.35;
+        }
+
+        .autor {
+            margin: 0 0 6px;
+            font-family: var(--mono);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--texto-forte);
+        }
+
+        .afiliacao {
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        main > article.artigo {
+            animation: none;
+        }
+
+        main > article.artigo:hover {
+            translate: none;
+            box-shadow: none;
+            border-color: var(--borda);
+        }
+
+        .artigo > section {
+            margin-bottom: 34px;
+        }
+
+        .artigo > section:last-child {
+            margin-bottom: 0;
+        }
+
+        .artigo p {
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        .artigo h3::before {
+            content: "";
+        }
+
+        .artigo h3 {
+            margin-top: 26px;
+        }
+
+        .caixa-resumo {
+            margin: 0 0 16px;
+            padding: 16px 20px;
+            background: rgba(88, 166, 255, 0.06);
+            border-left: 4px solid var(--azul);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .caixa-resumo.en {
+            background: rgba(188, 140, 255, 0.06);
+            border-left-color: var(--roxo);
+        }
+
+        .caixa-resumo p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .sumario {
+            margin: 0 0 28px;
+            padding: 16px 22px;
+            background: var(--card-2);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+        }
+
+        .sumario > strong {
+            display: block;
+            margin-bottom: 8px;
+            font-family: var(--mono);
+            color: var(--azul);
+        }
+
+        .sumario ol {
+            margin: 0;
+            columns: 2;
+            column-gap: 30px;
+        }
+
+        .sumario li {
+            margin-bottom: 4px;
+            font-size: 0.92rem;
+        }
+
+        ol.alineas {
+            list-style: lower-alpha;
+        }
+
+        ol.alineas li::marker {
+            content: "(" counter(list-item, lower-alpha) ") ";
+        }
+
+        .equacao {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 18px 0;
+            padding: 14px 20px;
+            font-family: var(--mono);
+            font-size: 1.05rem;
+            color: var(--texto-forte);
+            background: var(--bg-2);
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .equacao .num {
+            color: var(--muted);
+        }
+
+        .figura {
+            margin: 24px 0;
+        }
+
+        .figura img {
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            padding: 8px;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+
+        .figura figcaption {
+            margin-top: 12px;
+            max-width: 720px;
+            text-align: center;
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .figura figcaption::before {
+            content: "";
+        }
+
+        .tabela-scroll {
+            overflow-x: auto;
+            margin: 14px 0 20px;
+        }
+
+        .tabela-scroll table {
+            min-width: 720px;
+            margin-top: 0;
+        }
+
+        .tabela-scroll caption {
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-align: center;
+            caption-side: top;
+            padding-bottom: 12px;
+        }
+
+        .tabela-scroll th,
+        .tabela-scroll td {
+            text-align: center;
+            font-size: 0.85rem;
+            padding: 11px 10px;
+        }
+
+        .tabela-scroll th {
+            font-size: 0.72rem;
+        }
+
+        .tabela-scroll th:first-child,
+        .tabela-scroll td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .referencias {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .referencias li {
+            padding-left: 1.6em;
+            text-indent: -1.6em;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+
+        .referencias li::marker {
+            content: "";
+        }
+
+        @media (max-width: 640px) {
+            .sumario ol {
+                columns: 1;
+            }
+
+            .artigo p {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="curriculo">
+
+        <nav>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a> |
+                <a href="#resumo">Resumo</a> |
+                <a href="#introducao">Introdução</a> |
+                <a href="#fundamentacao">Fundamentação</a> |
+                <a href="#metodologia">Metodologia</a> |
+                <a href="#resultados">Resultados</a> |
+                <a href="#consideracoes">Considerações</a> |
+                <a href="#referencias">Referências</a>
+            </p>
+        </nav>
+
+        <header class="artigo-header">
+            <h1>Avaliação Dinâmica em Aplicações Educacionais Baseadas em Lógica Adversarial: Oponentes Adaptativos de Xadrez e a Mediação Algorítmica da Aprendizagem</h1>
+            <p class="autor">Cássio Expedito Silva Pena</p>
+            <p class="afiliacao">Universidade do Estado do Pará (<abbr title="Universidade do Estado do Pará">UEPA</abbr>) – Ananindeua, PA – Brasil</p>
+            <p class="afiliacao"><a href="mailto:cassio.silva2308@gmail.com">cassio.silva2308@gmail.com</a></p>
+        </header>
+
+        <hr>
+
+        <main>
+            <article class="artigo">
+
+                <!-- ===== RESUMO / ABSTRACT ===== -->
+                <section id="resumo">
+                    <h2>Resumo e Abstract</h2>
+
+                    <div class="caixa-resumo">
+                        <p><strong>Resumo.</strong> Jogos de estratégia como o xadrez favorecem o raciocínio lógico, mas a avaliação em aplicações educacionais costuma ser estática e centrada no resultado final, gerando descompasso entre habilidade do aluno e desafio. Este artigo propõe uma arquitetura de avaliação dinâmica ancorada na Zona de Desenvolvimento Proximal, com um módulo de coleta em tempo real (MADD) e um oponente adaptativo baseado no motor Stockfish. Em simulação com 3.000 alunos sintéticos, o controlador adaptativo elevou a probabilidade média de sucesso de 0,51 (oponente estático) para 0,66, próxima da faixa-alvo de 60% a 75%. Discute-se a mediação algorítmica da aprendizagem à luz de Beck e Heidegger.</p>
+                    </div>
+
+                    <div class="caixa-resumo en" lang="en">
+                        <p><strong>Abstract.</strong> Strategy games such as chess foster logical reasoning, but assessment in educational applications is usually static and outcome-centered, creating a mismatch between student skill and challenge. This paper proposes a dynamic assessment architecture grounded in the Zone of Proximal Development, combining a real-time data collection module (MADD) with an adaptive opponent based on the Stockfish engine. In a simulation with 3,000 synthetic students, the adaptive controller raised the mean success probability from 0.51 (static opponent) to 0.66, close to the 60%–75% target band. The algorithmic mediation of learning is discussed through the lenses of Beck and Heidegger.</p>
+                    </div>
+
+                    <div class="sumario">
+                        <strong>Sumário</strong>
+                        <ol>
+                            <li><a href="#introducao">Introdução</a></li>
+                            <li><a href="#fundamentacao">Fundamentação Teórica e Trabalhos Relacionados</a></li>
+                            <li><a href="#metodologia">Metodologia</a></li>
+                            <li><a href="#resultados">Resultados e Discussão</a></li>
+                            <li><a href="#consideracoes">Considerações Finais</a></li>
+                            <li><a href="#referencias">Referências</a></li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- ===== 1. INTRODUÇÃO ===== -->
+                <section id="introducao">
+                    <h2>1. Introdução</h2>
+
+                    <h3>1.1. Contextualização Tecnológica e Social</h3>
+                    <p>A mediação de práticas educativas por software faz parte do cotidiano de escolas, projetos de extensão e do estudo individual em dispositivos móveis. Nesse cenário, os jogos de estratégia, como o xadrez, ocupam lugar de destaque: são domínios bem definidos e altamente complexos, que favorecem o pensamento crítico e o raciocínio lógico e têm sido explorados em Sistemas Tutores Inteligentes (STIs) [Netto 1995]. A disponibilidade de motores de código aberto, como o Stockfish [Stockfish Developers s.d.], permite que qualquer aplicativo ofereça ao estudante, a qualquer hora, um oponente de força superior à de qualquer jogador humano.</p>
+                    <p>Em contextos de aprendizagem, porém, a força máxima do oponente raramente é o que o estudante precisa. Ferramentas educacionais contemporâneas tendem a ajustar-se de forma automática e silenciosa ao usuário, coletando dados de interação para decidir o que exibir, quando e com que dificuldade. A arquitetura estudada neste trabalho exemplifica essa tendência. Um Módulo de Avaliação Dinâmica de Desempenho (MADD) captura, em tempo real, o tempo de reflexão, a qualidade tática e os erros do aluno, e um controlador de dificuldade, ancorado na Zona de Desenvolvimento Proximal (ZDP) de Vygotsky [1991], limita a força do Stockfish para que o desafio permaneça ligeiramente acima do nível atual do estudante. A tecnologia deixa de ser uma ferramenta passiva e passa a mediar a experiência de aprender.</p>
+
+                    <h3>1.2. Problematização</h3>
+                    <p>A adoção desse tipo de sistema gera conflitos em duas dimensões. Na dimensão da <em>qualidade de software</em>, as abordagens tradicionais de avaliação apresentam três limitações: (i) <em>métricas estáticas</em>, baseadas em pontuações rígidas ou testes pós-partida, que ignoram o processo cognitivo em tempo real; (ii) <em>desbalanço de desafio</em>, pois oponentes de nível fixo produzem descompasso entre habilidade e desafio, levando à ansiedade ou ao tédio [Csikszentmihalyi 1990]; e (iii) <em>foco no produto</em>, já que a análise apenas do resultado final (vitória ou derrota) desconsidera a evolução durante a partida. Adaptar o oponente resolve parte do problema, mas cria um novo requisito: o ajuste precisa ser estável, para não romper o estado de <em>flow</em>, e efetivo, para manter o aluno em uma faixa-alvo de sucesso.</p>
+                    <p>Na dimensão <em>ético-social</em>, a solução técnica produz um novo risco. O oponente enfraquece-se deliberadamente sem que o aluno saiba, de modo que vitórias podem ser atribuídas à competência própria quando são, em parte, calibradas pelo sistema (paternalismo algorítmico). Além disso, a coleta contínua de tempos de reflexão e de erros, muitas vezes de crianças e adolescentes, converte o pensamento em dado, com implicações para a privacidade [Brasil 2018] e para a autonomia do estudante. Esses conflitos podem ser lidos como um risco fabricado pelo próprio desenvolvimento técnico [Beck 2010] e como expressão da lógica de enquadramento da técnica moderna [Heidegger 2002]. A questão que orienta esta pesquisa é: <em>como ajustar dinamicamente a dificuldade de um oponente de xadrez, mantendo o aluno em uma faixa-alvo de sucesso de forma estável, e que implicações pedagógicas e éticas decorrem dessa mediação algorítmica?</em></p>
+
+                    <h3>1.3. Justificativa</h3>
+                    <p>Para a Engenharia de Software, o problema é relevante porque a adaptação em tempo real impõe requisitos não funcionais críticos, como estabilidade, desempenho, rastreabilidade e testabilidade do comportamento adaptativo, e exige decisões de privacidade e transparência desde a concepção do sistema. Um controlador de dificuldade mal calibrado oscila e degrada a experiência, e um coletor de dados mal projetado expõe o usuário a riscos. Validar esses atributos antes de levar o sistema a estudantes reais, por exemplo por simulação, reduz custos e evita danos.</p>
+                    <p>Para a sociedade, a questão é relevante porque sistemas educacionais adaptativos tendem a se difundir, e as decisões embutidas em seus algoritmos (o que medir, o que ocultar, quando facilitar) influenciam a aprendizagem e a autoimagem de quem aprende. Quando o desafio é inadequado, aumentam a frustração e a desistência; quando a adaptação é opaca, o estudante perde a possibilidade de compreender e questionar a mediação a que está submetido. Discutir esses efeitos desde o projeto contribui para tecnologias educacionais mais justas e transparentes.</p>
+
+                    <h3>1.4. Objetivos</h3>
+                    <p><em>Objetivo geral.</em> Propor e avaliar preliminarmente uma arquitetura de avaliação dinâmica, ancorada na Zona de Desenvolvimento Proximal, que ajuste em tempo real a dificuldade de um oponente de xadrez e analisar criticamente as implicações pedagógicas, cognitivas e éticas dessa mediação algorítmica.</p>
+                    <p><em>Objetivos específicos:</em></p>
+                    <ol class="alineas">
+                        <li>mapear os requisitos comportamentais do estudante em ambientes adversariais;</li>
+                        <li>projetar o mecanismo de ajuste dinâmico de dificuldade e o módulo de coleta de dados (MADD);</li>
+                        <li>validar preliminarmente a estabilidade e a efetividade do controlador por simulação computacional; e</li>
+                        <li>analisar as implicações pedagógicas, cognitivas e éticas do aprendizado adaptativo à luz de Beck e Heidegger.</li>
+                    </ol>
+
+                    <h3>1.5. Estrutura do Artigo</h3>
+                    <p>O restante do artigo está organizado como segue. A Seção 2 apresenta a base tecnológica (minimax, poda alfa-beta, Stockfish, sistema Elo e ajuste dinâmico de dificuldade), a base sociológica e ética (Vygotsky, Beck e Heidegger) e os trabalhos relacionados. A Seção 3 descreve a metodologia, com o tipo de pesquisa, a arquitetura, os procedimentos da simulação e os critérios de avaliação. A Seção 4 traz os resultados da simulação e a análise sociotécnica. A Seção 5 encerra com a síntese dos achados, o papel do engenheiro de software, as limitações e os trabalhos futuros.</p>
+                </section>
+
+                <!-- ===== 2. FUNDAMENTAÇÃO TEÓRICA ===== -->
+                <section id="fundamentacao">
+                    <h2>2. Fundamentação Teórica e Trabalhos Relacionados</h2>
+
+                    <h3>2.1. Base Tecnológica</h3>
+                    <p>Programas de xadrez representam a partida como uma árvore de decisão e aplicam o algoritmo <em>minimax</em>, no qual cada jogador escolhe a jogada que maximiza seu resultado supondo que o adversário faça o mesmo. A poda alfa-beta reduz o número de nós avaliados sem alterar o resultado do minimax [Knuth and Moore 1975]. Motores modernos, como o Stockfish [Stockfish Developers s.d.], baseiam-se nessa família de técnicas e expõem controles de força de jogo pelo protocolo UCI (<em>Universal Chess Interface</em>), entre eles o limite de profundidade de busca, o nível de habilidade (<em>Skill Level</em>), a limitação de força em escala Elo (<em>UCI_Elo</em>) e o tamanho da tabela de transposição. É a combinação desses parâmetros que permite “enfraquecer” o motor de forma controlada para fins pedagógicos.</p>
+                    <p>O sistema Elo estima a probabilidade de sucesso de um jogador de força <var>R</var> contra um oponente de força <var>E</var><sub>op</sub> pela função logística <var>p</var> = 1 / (1 + 10<sup>(<var>E</var><sub>op</sub> − <var>R</var>)/400</sup>) [Elo 1978]. A qualidade de cada lance é medida em <em>centipawns</em> (CP), isto é, pela diferença entre a avaliação do motor para a melhor jogada e para a jogada efetivamente realizada. O ajuste dinâmico de dificuldade (<em>Dynamic Difficulty Adjustment</em>, DDA) consiste em adequar a habilidade do oponente à do jogador em tempo real [Missura 2015], evitando que o desafio seja alto demais (frustração) ou baixo demais (tédio), conforme a teoria do <em>flow</em> [Csikszentmihalyi 1990].</p>
+
+                    <h3>2.2. Base Sociológica e Ética</h3>
+                    <p>O fundamento pedagógico do modelo é a Zona de Desenvolvimento Proximal, definida por Vygotsky como a distância entre o que o aprendiz faz sozinho e o que consegue fazer com a mediação de outro mais capaz [Vygotsky 1991]. No modelo proposto, o oponente adaptativo exerce parte desse papel de mediador: mantém o desafio ligeiramente acima do nível atual do aluno.</p>
+                    <p>Para a análise crítica, adotam-se dois referenciais. Em <em>Sociedade de Risco</em>, Beck [2010] sustenta que a modernidade produz riscos “fabricados” pelo próprio desenvolvimento técnico, cuja origem é pouco visível a quem os sofre. Um oponente que altera sua força sem comunicar o fato ao aluno é um exemplo em escala reduzida: o estudante é exposto a uma decisão algorítmica que molda sua experiência sem que ele possa avaliá-la. Em <em>A Questão da Técnica</em>, Heidegger [2002] argumenta que a técnica moderna tende a enquadrar tudo como recurso disponível a ser medido e otimizado. Sob essa leitura, a telemetria de tempos de reflexão e de erros pode converter o pensamento do estudante em dado de gestão. Esses referenciais orientam a Seção 4.2.</p>
+
+                    <h3>2.3. Trabalhos Relacionados</h3>
+                    <p>Fujita [2022] propõe o AlphaDDA, que ajusta a força de um agente baseado em AlphaZero a partir da estimativa de valor do estado do jogo, sem conhecimento prévio do oponente; os testes, porém, envolvem outros agentes artificiais (Connect4 e Othello reduzido), e não estudantes. Kennedy [2018] descreve o ChallengeMate, um computador de xadrez de dificuldade autoajustável que utiliza a função de avaliação do Stockfish para aproximar-se do nível do adversário. Sanjay et al. [2025] apresentam um sistema de xadrez online que combina minimax com poda alfa-beta, aprendizado por reforço e redes neurais, com ajuste de dificuldade em tempo real e uso do Stockfish para comparação. No contexto de tutoria, Netto [1995] projetou um STI de xadrez com modelo do aluno e níveis de assistência.</p>
+                    <p>Fisher and Kulshreshth [2024] compararam cinco estratégias de ajuste de dificuldade (fixa, escolhida pelo jogador, baseada em desempenho, baseada em emoção e híbrida) em um jogo de tiro em primeira pessoa, com 31 participantes monitorados por EEG e frequência cardíaca. A dificuldade aplicada, a dificuldade percebida e o estresse diferiram entre as estratégias, mas foco, excitação e diversão ficaram semelhantes. Nas estratégias adaptativas, os autores suavizaram os ajustes com uma média móvel de 40 segundos, para evitar mudanças bruscas de desafio. Em um capítulo posterior, Fisher and Kulshreshth [2025] organizam o campo em abordagens baseadas em desempenho, em emoção e híbridas. Eles apontam como limitações do ajuste dinâmico o risco de reduzir a competência percebida do jogador, a falta de transparência e a possibilidade de uso manipulativo, por exemplo para prolongar sessões ou estimular gastos.</p>
+                    <p>Press and Golubev [2026] tratam de um problema complementar: explicar em linguagem natural por que um motor de xadrez prefere um lance a outro. Os autores propõem uma métrica automática de explicabilidade, ancorada nas avaliações do Stockfish, e mostram que modelos de linguagem, quando solicitados diretamente, tendem a produzir explicações frágeis, baseadas em detalhes superficiais do tabuleiro. Em seguida, apresentam o BinProp, um método sem treinamento em que o modelo propõe motivos binários como funções em Python, testados em 200 mil posições vencedoras e perdedoras. As explicações são contrastivas, pois comparam o que passa a valer após o melhor lance e não após uma alternativa. A pontuação média dos oito modelos avaliados subiu de 0,079 para 0,235, e os autores relatam correlação de 0,66 entre explicabilidade e concordância com o Stockfish. O estudo, porém, é um preprint e não avalia efeitos sobre estudantes nem o ajuste de dificuldade do oponente.</p>
+                    <p>Nos trabalhos que identificamos, o ajuste de dificuldade e a explicação de lances avançam em frentes separadas, e permanecem quatro lacunas em relação ao objetivo deste artigo. Primeiro, a maioria avalia o ajuste em jogos de entretenimento ou contra outros agentes artificiais, e não em um contexto educacional em que o oponente atua como mediador pedagógico. Segundo, a adaptação costuma ser guiada pela força de jogo ou por sensores fisiológicos, sem uma faixa-alvo de sucesso pedagogicamente justificada e sem critérios explícitos de estabilidade; a média móvel usada por Fisher and Kulshreshth [2024] é um mecanismo de suavização, não um critério de avaliação. Terceiro, transparência e competência percebida aparecem como limitações e direções futuras [Fisher and Kulshreshth 2025], mas não como requisitos de projeto avaliados. Quarto, os métodos de explicabilidade em xadrez [Press and Golubev 2026] esclarecem por que o motor prefere um lance, mas não tratam da decisão de adaptação do oponente em si. Este trabalho busca preencher essas lacunas ao combinar telemetria apenas comportamental (sem sensores), uma faixa-alvo explícita, métricas de estabilidade e uma análise sociotécnica da mediação algorítmica.</p>
+                </section>
+
+                <!-- ===== 3. METODOLOGIA ===== -->
+                <section id="metodologia">
+                    <h2>3. Metodologia</h2>
+
+                    <h3>3.1. Tipo de Pesquisa</h3>
+                    <p>Adota-se a <em>Design Science Research</em> (DSR): o artefato é uma arquitetura de avaliação dinâmica com oponente adaptativo. A validação ocorre em duas etapas: (1) simulação computacional com alunos sintéticos, relatada neste artigo; e (2) um estudo quase-experimental com estudantes reais, com logs de interação em um aplicativo móvel gamificado, ainda não realizado e apresentado como trabalho futuro.</p>
+
+                    <h3>3.2. Procedimentos e Coleta de Dados</h3>
+                    <p>A arquitetura (Figura 1) é composta por quatro elementos. A interface do aplicativo envia cada lance do aluno, via WebSocket, ao Módulo de Avaliação Dinâmica de Desempenho (MADD). O MADD registra: (a) o <em>tempo de reflexão</em> <var>T</var><sub>r</sub> por lance, inclusive sob pressão temporal; (b) a <em>qualidade tática</em> em centipawns, pela avaliação da posição antes e depois de cada jogada; e (c) uma <em>taxonomia de erros</em> que classifica automaticamente imprecisões, erros táticos e blunders por limiares de perda em centipawns, definidos como parâmetros configuráveis a calibrar em fase piloto. O estado estimado do aluno alimenta o Controlador de Dificuldade, que define os parâmetros do oponente (profundidade, Elo e seleção entre as melhores linhas, para induzir erros táticos) enviados ao Stockfish pelo protocolo UCI.</p>
+
+                    <figure class="figura">
+                        <img src="figura1.png" width="1200" height="580" loading="lazy"
+                             alt="Diagrama da arquitetura proposta: a interface do aplicativo envia os lances ao MADD via WebSocket; o MADD envia o estado do aluno ao Controlador de Dificuldade (ZDP); o controlador envia os parâmetros (Elo e profundidade) ao oponente adaptativo Stockfish (UCI), que devolve o lance do oponente à interface.">
+                        <figcaption>Figura 1. Arquitetura proposta: MADD, controlador de dificuldade e oponente adaptativo.</figcaption>
+                    </figure>
+
+                    <p>O controlador mantém uma estimativa de força do oponente <var>E</var><sub>op</sub> e a atualiza após cada partida <var>i</var> com resultado <var>s</var><sub>i</sub> (1 para vitória, 0,5 para empate, 0 para derrota), de modo semelhante ao ajuste do sistema Elo:</p>
+
+                    <div class="equacao">
+                        <span><var>E</var><sub>op</sub>(t+1) = <var>E</var><sub>op</sub>(t) + <var>K</var> · (<var>s</var><sub>t</sub> − τ)</span>
+                        <span class="num">(1)</span>
+                    </div>
+
+                    <p>em que τ = 0,675 é o centro da faixa-alvo de 60% a 75% e <var>K</var> controla a agressividade do ajuste. Em equilíbrio, a probabilidade de sucesso esperada é τ, o que corresponde a um oponente cerca de 127 pontos Elo abaixo do aluno.</p>
+                    <p><em>Simulação.</em> Foram simulados 3.000 alunos sintéticos por configuração, em 100 partidas cada. A força real de cada aluno foi sorteada de uma distribuição normal (média 1200, desvio 300, truncada em 500–2200), com variação de forma por partida (desvio 50 Elo) e evolução lenta de 0,3 Elo por partida, <em>independente</em> do desafio. O resultado de cada partida foi sorteado com a probabilidade logística descrita na Seção 2.1. Na condição adaptativa, o oponente inicia com um descompasso aleatório de até ±400 Elo em relação ao aluno; na condição estática, o oponente tem força fixa de 1200. Compararam-se <var>K</var> = 16, 32, 64 e 128. A semente do gerador aleatório foi fixada para reprodutibilidade. Nenhum dado de pessoas foi utilizado nesta etapa. Para o estudo quase-experimental futuro, serão necessários o termo de consentimento e a aprovação do comitê de ética em pesquisa da instituição, com submissão prévia do projeto pela Plataforma Brasil, bem como o tratamento dos dados conforme a LGPD [Brasil 2018].</p>
+
+                    <h3>3.3. Critérios de Avaliação</h3>
+                    <p>Os critérios derivam dos objetivos do modelo. Para a <em>estabilidade do algoritmo</em>, medem-se o passo médio de ajuste do oponente (em Elo) e o desvio-padrão intra-aluno da probabilidade de sucesso: ajustes graduais devem evitar rupturas no estado de <em>flow</em>. Para a <em>efetividade pedagógica</em>, medem-se a probabilidade média de sucesso, a proporção de partidas na faixa-alvo de 60% a 75%, a proporção de alunos que estabilizam (10 partidas consecutivas na faixa) e os alunos em risco de frustração (média abaixo de 0,50) ou de tédio (média acima de 0,85). No estudo com estudantes reais, acrescentam-se a evolução da perda média em centipawns, a taxa de desistência e a aplicação, ao final de cada sessão, da versão brasileira curta da Flow State Scale (FSS-BR-S) [Bittencourt et al. 2024], de nove itens em escala Likert, para medir o estado de flow, incluindo o equilíbrio entre desafio e habilidade.</p>
+
+                    <h3>3.4. Declaração de Uso de Inteligência Artificial Generativa</h3>
+                    <p>Durante a elaboração deste artigo, o autor utilizou a ferramenta Claude (Anthropic, versão Sonnet 5.5) como apoio à revisão de literatura, na elaboração de fichas de leitura, tabela comparativa e rascunho de síntese dos trabalhos analisados. Os prompts restringiam a ferramenta ao conteúdo dos textos fornecidos e exigiam trechos de apoio; as referências não foram sugeridas pela IA e todo o conteúdo foi verificado nas fontes originais. O autor revisou e editou todo o material gerado e assume total responsabilidade pelo texto final.</p>
+                </section>
+
+                <!-- ===== 4. RESULTADOS E DISCUSSÃO ===== -->
+                <section id="resultados">
+                    <h2>4. Resultados e Discussão</h2>
+
+                    <h3>4.1. Apresentação dos Dados</h3>
+                    <p>A Tabela 1 resume o regime permanente (partidas 21 a 100) e a Figura 2 mostra a evolução da probabilidade média de sucesso.</p>
+
+                    <div class="tabela-scroll">
+                        <table>
+                            <caption>Tabela 1. Resultados da simulação (3.000 alunos sintéticos por configuração).</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Configuração</th>
+                                    <th scope="col">p médio</th>
+                                    <th scope="col">% na faixa</th>
+                                    <th scope="col">Desvio de p</th>
+                                    <th scope="col">Passo médio (Elo)</th>
+                                    <th scope="col">Estabilizam</th>
+                                    <th scope="col">p médio &lt; 0,50</th>
+                                    <th scope="col">p médio &gt; 0,85</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Estático (1200)</td>
+                                    <td>0,51</td>
+                                    <td>14,4%</td>
+                                    <td>0,047</td>
+                                    <td>–</td>
+                                    <td>7,5%</td>
+                                    <td>48,5%</td>
+                                    <td>16,2%</td>
+                                </tr>
+                                <tr>
+                                    <td>Adaptativo K=16</td>
+                                    <td>0,64</td>
+                                    <td>44,1%</td>
+                                    <td>0,083</td>
+                                    <td>7,2</td>
+                                    <td>27,4%</td>
+                                    <td>10,6%</td>
+                                    <td>0,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>Adaptativo K=32</td>
+                                    <td>0,66</td>
+                                    <td>52,8%</td>
+                                    <td>0,086</td>
+                                    <td>14,2</td>
+                                    <td>32,4%</td>
+                                    <td>0,1%</td>
+                                    <td>0,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>Adaptativo K=64</td>
+                                    <td>0,68</td>
+                                    <td>48,3%</td>
+                                    <td>0,099</td>
+                                    <td>28,1</td>
+                                    <td>16,3%</td>
+                                    <td>0,0%</td>
+                                    <td>0,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>Adaptativo K=128</td>
+                                    <td>0,68</td>
+                                    <td>37,6%</td>
+                                    <td>0,131</td>
+                                    <td>56,1</td>
+                                    <td>2,2%</td>
+                                    <td>0,0%</td>
+                                    <td>0,0%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <figure class="figura">
+                        <img src="figura2.png" width="1120" height="600" loading="lazy"
+                             alt="Gráfico de linhas da probabilidade média de sucesso do aluno ao longo de 100 partidas. A linha do oponente estático fica em torno de 0,5; as linhas adaptativas (K=16, 32, 64 e 128) sobem e se estabilizam entre 0,64 e 0,68, dentro da faixa-alvo de 60% a 75%, sendo que K=128 sobe mais rápido e K=16 mais devagar.">
+                        <figcaption>Figura 2. Probabilidade média de sucesso do aluno ao longo das partidas, por configuração.</figcaption>
+                    </figure>
+
+                    <p>Com o oponente estático, a probabilidade média de sucesso foi de 0,51 e apenas 14,4% das partidas ficaram na faixa-alvo; 48,5% dos alunos apresentaram média abaixo de 0,50 e 16,2% acima de 0,85, ou seja, o descompasso atingiu extremos nos dois sentidos. Todas as configurações adaptativas eliminaram praticamente o risco de tédio e reduziram o de frustração. A configuração <var>K</var> = 32 obteve a maior proporção de partidas na faixa (52,8%), o maior percentual de alunos estabilizados (32,4%) e média de 0,66. Valores altos de <var>K</var> aceleraram a convergência da média, mas ao custo de oscilação: com <var>K</var> = 128 o passo médio foi de 56 Elo, o desvio de p subiu para 0,131 e só 2,2% dos alunos estabilizaram. Com <var>K</var> = 16 o ajuste foi estável, porém lento (média de 0,64 ao fim).</p>
+                    <p>Dois resultados merecem cautela. Primeiro, mesmo a melhor configuração manteve apenas pouco mais da metade das partidas na faixa; a média por curva oculta a dispersão individual, causada pelo descompasso inicial de até ±400 Elo e pela variação de forma. Isso sugere uma etapa de calibração inicial (partidas de nivelamento) antes do ajuste fino. Segundo, os dados são sintéticos: como a evolução do aluno foi modelada independentemente do desafio, a simulação valida a <em>dinâmica do controlador</em> (estabilidade e rastreamento), não ganhos de aprendizagem, que dependem do estudo com estudantes reais.</p>
+
+                    <h3>4.2. Análise Sociotécnica</h3>
+                    <p>Os resultados técnicos não permitem afirmar que a tecnologia atue como um fato social coercitivo, pois isso exigiria dados empíricos de uso. Permitem, no entanto, identificar mecanismos que merecem investigação. O primeiro é a opacidade: o controlador acerta ao manter o aluno na faixa de 60% a 75%, mas o faz por uma decisão invisível, o que reproduz, em escala didática, o risco fabricado descrito por Beck [2010]. Um estudante que vence com frequência pode atribuir suas vitórias à própria competência quando elas são, em parte, calibradas pelo sistema. Isso levanta a questão do paternalismo algorítmico e da autenticidade da conquista.</p>
+                    <p>O segundo mecanismo é a conversão do pensamento em dado. O MADD mede tempo de reflexão, erros e perda tática em cada lance. À luz de Heidegger [2002], o risco é que a atividade de pensar passe a ser tratada como recurso mensurável, e o jogo, como instrumento de otimização de métricas. Há também implicações para a identidade do usuário e para o trabalho docente: o rating pode tornar-se identidade e o professor tende a passar de avaliador a intérprete de painéis de dados. Por fim, a telemetria de crianças e adolescentes impõe cuidados de proteção de dados pela LGPD [Brasil 2018]. Como mitigação, propõem-se um <em>modo transparente</em>, que informa o nível atual do oponente e permite ao aluno consultá-lo ou recusar o ajuste, e a minimização dos dados coletados. Essas hipóteses serão testadas no estudo quase-experimental.</p>
+                </section>
+
+                <!-- ===== 5. CONSIDERAÇÕES FINAIS ===== -->
+                <section id="consideracoes">
+                    <h2>5. Considerações Finais</h2>
+
+                    <h3>5.1. Síntese dos Achados</h3>
+                    <p>O objetivo geral foi atingido parcialmente. Na dimensão de projeto, a arquitetura foi especificada (MADD, controlador de dificuldade e oponente adaptativo controlado via UCI) e os objetivos específicos (a), (b) e (d) foram cumpridos: os requisitos comportamentais foram traduzidos em métricas (tempo de reflexão, centipawns e taxonomia de erros), o mecanismo de ajuste foi formalizado e a mediação algorítmica foi analisada à luz de Beck e Heidegger. Na dimensão de avaliação, o objetivo (c) foi cumprido apenas em simulação com alunos sintéticos.</p>
+                    <p>Os dados mostraram que, com oponente estático, a probabilidade média de sucesso foi de 0,51, com 48,5% dos alunos abaixo de 0,50 e 16,2% acima de 0,85. Com <var>K</var> = 32, o controlador adaptativo elevou a média para 0,66 e praticamente eliminou esses extremos (0,1% abaixo de 0,50 e nenhum acima de 0,85). Os dados também evidenciaram o compromisso entre velocidade e estabilidade: <var>K</var> = 128 convergiu mais rápido, mas oscilou (passo médio de 56 Elo) e só 2,2% dos alunos estabilizaram, enquanto <var>K</var> = 16 foi estável, porém lento. Em contrapartida, os dados não provam ganhos de aprendizagem nem que a tecnologia atue como fato social coercitivo, e mesmo a melhor configuração manteve apenas 52,8% das partidas na faixa-alvo, o que indica a necessidade de calibração inicial.</p>
+
+                    <h3>5.2. O Papel do Engenheiro de Software</h3>
+                    <p>Cabe ao engenheiro de software decidir o que medir, o que ocultar e o que informar ao usuário, e essas decisões não são neutras: ao projetar um oponente que se enfraquece sem avisar, o desenvolvedor define o que o estudante poderá atribuir ao próprio mérito; ao registrar o tempo de reflexão e os erros de crianças e adolescentes, define quais aspectos do pensamento viram dado. Por isso, em sistemas adaptativos educacionais, a transparência sobre a adaptação, a minimização de dados, a conformidade com a LGPD e a possibilidade de o aluno consultar ou recusar o ajuste devem ser tratadas como requisitos de qualidade desde o projeto, e não como recursos opcionais. A responsabilidade ética inclui ainda validar o comportamento do sistema, por simulação e por estudos com consentimento, antes de expô-lo a estudantes, e documentar de forma auditável como as decisões de adaptação são tomadas.</p>
+
+                    <h3>5.3. Limitações da Pesquisa</h3>
+                    <p>As principais limitações são: (i) os alunos são sintéticos e seu aprendizado foi modelado independentemente do desafio, de modo que o estudo não mede ganhos de aprendizagem; (ii) o modelo logístico de probabilidade ignora empates, estilo de jogo e tipo de posição; (iii) o oponente real (Stockfish limitado por UCI) e o MADD não foram integrados à simulação, e os limiares da taxonomia de erros não foram calibrados; (iv) a faixa-alvo de 60% a 75% foi adotada como parâmetro de projeto, sem validação empírica com estudantes; (v) a análise sociotécnica é interpretativa e não se apoia em dados de uso; e (vi) o estudo com participantes reais não foi realizado nesta etapa, por restrição de tempo e por depender de aprovação ética prévia.</p>
+
+                    <h3>5.4. Trabalhos Futuros</h3>
+                    <p>Como desdobramentos, sugerem-se: (i) um TCC com a implementação do protótipo móvel, integrando o Stockfish via UCI ao MADD e ao controlador de dificuldade; (ii) um estudo quase-experimental com estudantes da UEPA, comparando oponente estático e adaptativo, após aprovação do comitê de ética; (iii) uma etapa de calibração inicial, com partidas de nivelamento, para reduzir o descompasso observado na simulação; (iv) a análise do estado de flow, medido pela FSS-BR-S descrita na Seção 3.3, e da curva de aprendizagem; (v) a avaliação do modo transparente, comparando alunos que veem e que não veem o nível do oponente; e (vi) a integração de explicações contrastivas de lances [Press and Golubev 2026] ao feedback pós-partida, para mostrar ao aluno por que o lance preferido pelo motor superava o jogado nos erros identificados pelo MADD.</p>
+                </section>
+
+                <!-- ===== REFERÊNCIAS ===== -->
+                <section id="referencias">
+                    <h2>Referências</h2>
+                    <ul class="referencias">
+                        <li>Beck, U. (2010) Sociedade de risco: rumo a uma outra modernidade. Editora 34, São Paulo.</li>
+                        <li>Bittencourt, I. I. et al. (2024) “Psychometric properties of the Brazilian-Portuguese Flow State Scale Short (FSS-BR-S)”, PLOS ONE, v. 19, n. 2, e0286639. DOI: <a href="https://doi.org/10.1371/journal.pone.0286639" target="_blank" rel="noopener">10.1371/journal.pone.0286639</a>.</li>
+                        <li>Brasil (2018) Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais (LGPD).</li>
+                        <li>Csikszentmihalyi, M. (1990) Flow: The Psychology of Optimal Experience. Harper &amp; Row, New York.</li>
+                        <li>Elo, A. E. (1978) The Rating of Chessplayers, Past and Present. Arco, New York.</li>
+                        <li>Fisher, N. and Kulshreshth, A. K. (2024) “Exploring dynamic difficulty adjustment methods for video games”, Virtual Worlds, v. 3, n. 2, p. 230–255. <a href="https://www.mdpi.com/2813-2084/3/2/12" target="_blank" rel="noopener">https://www.mdpi.com/2813-2084/3/2/12</a>.</li>
+                        <li>Fisher, N. and Kulshreshth, A. K. (2025) “Dynamic Difficulty Adjustment in Games: Concepts, Techniques, and Applications”, In: From Pixels to Play – The Art and Science of Video Games, IntechOpen. DOI: <a href="https://doi.org/10.5772/intechopen.1011703" target="_blank" rel="noopener">10.5772/intechopen.1011703</a>.</li>
+                        <li>Fujita, K. (2022) “AlphaDDA: strategies for adjusting the playing strength of a fully trained AlphaZero system to a suitable human training partner”, PeerJ Computer Science, v. 8, e1123. DOI: <a href="https://doi.org/10.7717/peerj-cs.1123" target="_blank" rel="noopener">10.7717/peerj-cs.1123</a>.</li>
+                        <li>Heidegger, M. (2002) “A questão da técnica”, In: Ensaios e conferências. Vozes, Petrópolis.</li>
+                        <li>Kennedy, S. (2018) “ChallengeMate: A self-adjusting dynamic difficulty chess computer”, Final Report CS238, Stanford University.</li>
+                        <li>Knuth, D. E. and Moore, R. W. (1975) “An analysis of alpha-beta pruning”, Artificial Intelligence, v. 6, n. 4, p. 293–326.</li>
+                        <li>Missura, O. (2015) Dynamic Difficulty Adjustment. Tese (Doutorado), Rheinische Friedrich-Wilhelms-Universität Bonn.</li>
+                        <li>Netto, J. F. M. (1995) Um tutor inteligente para o ensino de xadrez. Dissertação (Mestrado), COPPE/UFRJ, Rio de Janeiro.</li>
+                        <li>Press, O. and Golubev, A. (2026) “Explaining Chess and Go in Natural Language”, arXiv preprint arXiv:2610.23166.</li>
+                        <li>Sanjay, U. et al. (2025) “AI-Powered Smart &amp; Adaptive Online Chess”, In: Proceedings of SASI-ITE 2025, Atlantis Press. DOI: <a href="https://doi.org/10.2991/978-94-6463-940-7_9" target="_blank" rel="noopener">10.2991/978-94-6463-940-7_9</a>.</li>
+                        <li>Stockfish Developers (s.d.) Stockfish: open-source chess engine. <a href="https://stockfishchess.org" target="_blank" rel="noopener">https://stockfishchess.org</a>.</li>
+                        <li>Vygotsky, L. S. (1991) A formação social da mente. 4. ed., Martins Fontes, São Paulo.</li>
+                    </ul>
+                </section>
+
+            </article>
+        </main>
+
+        <hr>
+
+        <footer>
+            <p>
+                <a href="index.html">&larr; Voltar ao currículo</a> |
+                <a href="#resumo">Voltar ao topo</a><br>
+                <small>&copy; 2026 Cassio Expedito Silva Pena.</small>
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

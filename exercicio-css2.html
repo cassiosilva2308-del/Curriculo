@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício CSS - Cassio Expedito Silva Pena</title>
+  <!-- Conecte aqui o arquivo CSS do seu currículo -->
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* Ajustes exclusivos deste exercício integrados às variáveis do tema */
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Aproveita o estilo base do button do seu CSS e muda só a cor */
+    .btn-azul {
+      background-color: #1f6feb;
+      border-color: var(--azul);
+    }
+
+    .btn-azul:hover {
+      background-color: #388bfd;
+      box-shadow: 0 8px 22px rgba(88, 166, 255, 0.35);
+    }
+
+    .btn-roxo {
+      background-color: #8957e5;
+      border-color: var(--roxo);
+    }
+
+    .btn-roxo:hover {
+      background-color: #a371f7;
+      box-shadow: 0 8px 22px rgba(188, 140, 255, 0.35);
+    }
+
+    .btn-cinza {
+      background-color: var(--card-2);
+      border-color: var(--borda);
+      color: var(--texto);
+    }
+
+    .btn-cinza:hover {
+      background-color: #30363d;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Container responsivo substituindo float: left */
+    #container-caixas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px;
+      background: var(--bg-2);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      min-height: 300px;
+    }
+
+    .caixa {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--texto-forte);
+      background: var(--card-2);
+      border: 2px solid var(--borda);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      padding: 10px;
+      flex-grow: 1;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .caixa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .caixa span {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Tamanhos variados e cores neon combinando com a paleta do terminal */
+    #caixa1 { width: 140px; height: 110px; border-color: var(--azul); background: rgba(88, 166, 255, 0.12); }
+    #caixa2 { width: 200px; height: 140px; border-color: var(--verde); background: rgba(63, 185, 80, 0.12); }
+    #caixa3 { width: 160px; height: 120px; border-color: var(--roxo); background: rgba(188, 140, 255, 0.12); }
+    #caixa4 { width: 220px; height: 100px; border-color: var(--amarelo); background: rgba(227, 179, 65, 0.12); }
+    #caixa5 { width: 150px; height: 150px; border-color: var(--vermelho); background: rgba(248, 81, 73, 0.12); }
+    #caixa6 { width: 190px; height: 115px; border-color: var(--azul); background: rgba(88, 166, 255, 0.18); }
+    #caixa7 { width: 130px; height: 135px; border-color: var(--verde); background: rgba(63, 185, 80, 0.18); }
+    #caixa8 { width: 210px; height: 125px; border-color: var(--roxo); background: rgba(188, 140, 255, 0.18); }
+    #caixa9 { width: 170px; height: 105px; border-color: var(--amarelo); background: rgba(227, 179, 65, 0.18); }
+
+    /* Destaque ao clicar na caixa */
+    .caixa.ativa {
+      border-color: var(--texto-forte);
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.35), 0 0 24px rgba(88, 166, 255, 0.25);
+      transform: scale(1.03);
+    }
+
+    nav a.ativo {
+      color: var(--texto-forte);
+      background-color: rgba(88, 166, 255, 0.16);
+      box-shadow: 0 0 0 1px rgba(88, 166, 255, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="curriculo">
+    <nav>
+      <p>
+        <a href="../index.html">← Voltar ao currículo</a> |
+        <a href="css.html" class="ativo">CSS</a> |
+        <a href="ex1.html">Ex. 1</a> |
+        <a href="ex2.html">Ex. 2</a> |
+        <a href="ex3.html">Ex. 3</a> |
+        <a href="ex4.html">Ex. 4</a> |
+        <a href="ex5.html">Ex. 5</a>
+      </p>
+    </nav>
+
+    <header>
+      <h1>Exercício de CSS</h1>
+      <p>9 divs responsivas com tamanhos variados, borda e interatividade em tempo real.</p>
+    </header>
+
+    <hr>
+
+    <main>
+      <section>
+        <h2>Layout Dinâmico</h2>
+        <p>
+          Cada <code>&lt;div&gt;</code> possui uma regra de <strong>ID</strong> (tamanho e cor) e todas compartilham a <strong>classe</strong> <code>.caixa</code> adaptada com Flexbox.
+        </p>
+
+        <div class="controles">
+          <button type="button" id="btn-embaralhar" class="btn-azul">Embaralhar</button>
+          <button type="button" id="btn-cores" class="btn-roxo">Alternar Cores</button>
+          <button type="button" id="btn-reset" class="btn-cinza">Resetar</button>
+        </div>
+
+        <div id="container-caixas">
+          <div id="caixa1" class="caixa">#caixa1<span></span></div>
+          <div id="caixa2" class="caixa">#caixa2<span></span></div>
+          <div id="caixa3" class="caixa">#caixa3<span></span></div>
+          <div id="caixa4" class="caixa">#caixa4<span></span></div>
+          <div id="caixa5" class="caixa">#caixa5<span></span></div>
+          <div id="caixa6" class="caixa">#caixa6<span></span></div>
+          <div id="caixa7" class="caixa">#caixa7<span></span></div>
+          <div id="caixa8" class="caixa">#caixa8<span></span></div>
+          <div id="caixa9" class="caixa">#caixa9<span></span></div>
+        </div>
+
+        <div class="contato-box" style="margin-top: 18px; margin-bottom: 0;">
+          <p><samp id="status-info">&gt; Clique em uma caixa para inspecionar ou use os controles acima.</samp></p>
+        </div>
+      </section>
+    </main>
+
+    <hr>
+
+    <footer>
+      <p><a href="../index.html">← Voltar ao currículo</a></p>
+      <p>© 2026 Cassio Expedito Silva Pena.</p>
+    </footer>
+  </div>
+
+  <script>
+    const container = document.getElementById('container-caixas');
+    const caixas = Array.from(document.querySelectorAll('.caixa'));
+    const statusInfo = document.getElementById('status-info');
+
+    const paletaTerminal = [
+      { borda: 'var(--azul)', fundo: 'rgba(88, 166, 255, 0.16)' },
+      { borda: 'var(--verde)', fundo: 'rgba(63, 185, 80, 0.16)' },
+      { borda: 'var(--roxo)', fundo: 'rgba(188, 140, 255, 0.16)' },
+      { borda: 'var(--amarelo)', fundo: 'rgba(227, 179, 65, 0.16)' },
+      { borda: 'var(--vermelho)', fundo: 'rgba(248, 81, 73, 0.16)' }
+    ];
+
+    function atualizarDimensoes() {
+      caixas.forEach(caixa => {
+        const largura = Math.round(caixa.offsetWidth);
+        const altura = Math.round(caixa.offsetHeight);
+        caixa.querySelector('span').textContent = `${largura}px × ${altura}px`;
+      });
+    }
+
+    caixas.forEach(caixa => {
+      caixa.addEventListener('click', () => {
+        caixas.forEach(c => c.classList.remove('ativa'));
+        caixa.classList.add('ativa');
+        statusInfo.textContent = `> Selecionada: #${caixa.id} | Dimensões atuais: ${Math.round(caixa.offsetWidth)}px × ${Math.round(caixa.offsetHeight)}px`;
+      });
+    });
+
+    document.getElementById('btn-embaralhar').addEventListener('click', () => {
+      const embaralhadas = [...caixas].sort(() => Math.random() - 0.5);
+      embaralhadas.forEach(caixa => container.appendChild(caixa));
+      atualizarDimensoes();
+      statusInfo.textContent = '> Ordem das caixas embaralhada.';
+    });
+
+    document.getElementById('btn-cores').addEventListener('click', () => {
+      caixas.forEach(caixa => {
+        const cor = paletaTerminal[Math.floor(Math.random() * paletaTerminal.length)];
+        caixa.style.borderColor = cor.borda;
+        caixa.style.backgroundColor = cor.fundo;
+      });
+      statusInfo.textContent = '> Paleta do terminal aplicada aleatoriamente.';
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      caixas.forEach(caixa => {
+        container.appendChild(caixa);
+        caixa.style.borderColor = '';
+        caixa.style.backgroundColor = '';
+        caixa.classList.remove('ativa');
+      });
+      atualizarDimensoes();
+      statusInfo.textContent = '> Layout restaurado para o padrão.';
+    });
+
+    window.addEventListener('resize', atualizarDimensoes);
+    window.addEventListener('load', atualizarDimensoes);
+  </script>
+</body>
+</html>
